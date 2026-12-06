@@ -216,27 +216,43 @@
   </header>
 
   <main class="pt-20">
-    <!-- HERO -->
-    <section class="max-w-7xl mx-auto px-6 py-24 md:py-32">
-      <div class="max-w-3xl">
-        <span class="text-xs font-bold uppercase tracking-widest mb-4 block" style="color:var(--accent)">Arquitectura & Diseño Residencial</span>
-        <h1 class="text-4xl md:text-6xl font-normal tracking-tight leading-[1.08] mb-8">
-          Diseñamos espacios con identidad, materialidad honesta y relación directa con el entorno.
-        </h1>
-        <p class="text-lg text-stone-600 font-normal leading-relaxed mb-10 max-w-xl">
-          Proyectos para tu lote, ampliaciones y reformas integrales en Buenos Aires. Te mostramos cómo va a quedar en 3D antes de construir.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="https://wa.me/5491164675558?text=Hola!%20Quiero%20una%20consulta%20de%20factibilidad%20para%20mi%20terreno%20o%20reforma." target="_blank" rel="noopener" data-track="hero" class="px-8 py-4 btn-accent text-white text-xs font-bold uppercase tracking-wider rounded-full transition">
-            Consulta inicial sin compromiso
-          </a>
-          <a href="#proyectos" class="px-8 py-4 border border-stone-300 text-stone-900 text-xs font-bold uppercase tracking-wider rounded-full hover:border-stone-900 transition">
-            Ver Proyectos
-          </a>
+    <!-- HERO: CARRUSEL -->
+    <section class="max-w-7xl mx-auto px-6 pt-8 pb-16 md:pt-10 md:pb-20">
+      <h1 class="sr-only">Estudio HZ · Arquitectos para proyectos y reformas en Buenos Aires</h1>
+
+      <div id="heroCarousel" class="relative overflow-hidden rounded-2xl bg-stone-200 aspect-[4/3] md:aspect-[16/8]" role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
+        <div id="heroTrack" class="flex h-full" style="transition: transform .8s cubic-bezier(.2,.7,.2,1)"></div>
+
+        <button id="heroPrev" type="button" aria-label="Anterior" class="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-stone-900 flex items-center justify-center shadow">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="heroNext" type="button" aria-label="Siguiente" class="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-stone-900 flex items-center justify-center shadow">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div id="heroDots" class="absolute bottom-4 right-5 flex items-center gap-2"></div>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest mb-3 block" style="color:var(--accent)">Arquitectura & Diseño Residencial</span>
+          <p class="text-lg text-stone-600 font-normal leading-relaxed max-w-xl">
+            Proyectos para tu lote, ampliaciones y reformas integrales en Buenos Aires. Te mostramos cómo va a quedar en 3D antes de construir.
+          </p>
         </div>
-        <p class="mt-8 text-[11px] uppercase tracking-widest text-stone-500">
-          Arquitecto FADU UBA · Maestro Mayor de Obras · Zona Norte, Zona Oeste y CABA
-        </p>
+        <div>
+          <div class="flex flex-wrap gap-4 md:justify-end">
+            <a href="https://wa.me/5491164675558?text=Hola!%20Quiero%20una%20consulta%20de%20factibilidad%20para%20mi%20terreno%20o%20reforma." target="_blank" rel="noopener" data-track="hero" class="px-8 py-4 btn-accent text-white text-xs font-bold uppercase tracking-wider rounded-full transition">
+              Consulta inicial sin compromiso
+            </a>
+            <a href="#proyectos" class="px-8 py-4 border border-stone-300 text-stone-900 text-xs font-bold uppercase tracking-wider rounded-full hover:border-stone-900 transition">
+              Ver Proyectos
+            </a>
+          </div>
+          <p class="mt-6 text-[11px] uppercase tracking-widest text-stone-500 md:text-right">
+            Arquitecto FADU UBA · Maestro Mayor de Obras · Zona Norte, Zona Oeste y CABA
+          </p>
+        </div>
       </div>
     </section>
 
@@ -611,81 +627,146 @@
     gmailLink.target = '_blank';
     gmailLink.rel = 'noopener';
 
-    const range = (n) => Array.from({ length: n }, (_, k) => (k + 1 < 10 ? `0${k + 1}` : `${k + 1}`));
-
-    // folders: nombres posibles de carpeta dentro de /images
-    // files: nombres de las fotos (sin extensión). Si se omite, prueba 01 a 15.
+    // folders: nombres posibles de la carpeta dentro de /images (no distingue mayúsculas).
+    // Las fotos se leen solas de images/index.json (generado con actualizar-imagenes.bat).
     const projectData = {
       project1: {
         title: "CS 85", meta: "Buenos Aires · Proyecto",
         surface: "Consultar superficie", location: "Buenos Aires",
         desc: "Desarrollo volumétrico enfocado en la pureza de líneas y la optimización de la luz natural. El proyecto resuelve la planta en torno a patios internos que conectan visualmente las áreas sociales con el exterior.",
-        folders: ["cs-85", "cs85"], files: range(15)
+        folders: ["cs-85", "cs85"]
       },
       project2: {
         title: "Chacras de la Reserva", meta: "Buenos Aires · Proyecto",
         surface: "120 m² cubiertos · 50 m² semicubiertos", location: "Buenos Aires",
         desc: "Vivienda unifamiliar planteada en una sola planta con una fuerte integración al entorno natural. El diseño prioriza espacios amplios, visuales limpias hacia el paisaje y galerías exteriores que extienden el área social.",
-        folders: ["chacras-de-la-reserva-156", "chacras-de-la-reserva"], files: ["01", "02", "03", "04"]
+        folders: ["chacras-de-la-reserva-156", "chacras-de-la-reserva"]
       },
       project3: {
         title: "Bali Ecoislandia", meta: "Escobar · Anteproyecto",
         surface: "Consultar superficie", location: "Escobar",
         desc: "Anteproyecto residencial con criterios bioclimáticos e integración paisajística en Escobar. Uso de envolventes eficientes y ventilaciones cruzadas controladas.",
-        folders: ["bali-ecoislandia"], files: ["01", "02", "03", "04"]
+        folders: ["bali-ecoislandia"]
       },
       project4: {
         title: "Lujan L4", meta: "Luján · Proyecto",
         surface: "120 m² cubiertos · 60 m² semicubiertos", location: "Luján",
         desc: "Vivienda moderna de una sola planta. Estructura sintética y volúmenes puros en relación directa con el entorno.",
-        folders: ["lujan-l4", "lujan"], files: range(15)
+        folders: ["lujan-l4", "lujan"]
       },
       project5: {
         title: "Barrio Alameda", meta: "Buenos Aires · Proyecto",
         surface: "200 m² cubiertos · 100 m² semicubiertos", location: "Buenos Aires",
         desc: "Proyecto residencial en barrio cerrado con estudio integral de fachadas, organización espacial y diseño interior.",
-        folders: ["barrio-alameda-244", "barrio-alameda"], files: range(15)
+        folders: ["barrio-alameda-244", "barrio-alameda"]
       },
       project6: {
         title: "Barrio Cazal", meta: "Buenos Aires - Escobar · Proyecto",
         surface: "200 m² cubiertos · 35 m² semicubiertos", location: "Buenos Aires - Escobar",
         desc: "Desarrollo y visualización espacial de vivienda contemporánea en entorno natural de Escobar. Énfasis en la espacialidad y materialidad.",
-        folders: ["cazal-235", "cazal"], files: ["01", "07", "09"]
+        folders: ["cazal-235", "cazal"]
       }
     };
 
-    // Extensiones posibles (incluye dobles como 04.jpg.jpg)
-    const EXTS = ["jpg", "JPG", "jpeg", "JPEG", "png", "webp", "jpg.jpg", "JPG.JPG", "jpeg.jpeg", "png.png"];
+    // Lee la lista de fotos generada por actualizar-imagenes.bat
+    let manifestPromise;
+    const getManifest = () => manifestPromise ||= fetch('images/index.json?v=' + Date.now())
+      .then((r) => r.json())
+      .catch(() => ({}));
 
-    const tryLoad = (src) => new Promise((resolve) => {
-      const im = new Image();
-      im.onload = () => resolve(src);
-      im.onerror = () => resolve(null);
-      im.src = src;
-    });
-
-    // Para una foto, devuelve la primera URL que exista (probando extensiones)
-    const findImage = async (folder, name) => {
-      const results = await Promise.all(EXTS.map((e) => tryLoad(`images/${folder}/${name}.${e}`)));
-      return results.find(Boolean) || null;
-    };
-
-    // Devuelve la lista de URLs válidas de un proyecto (cacheada)
+    // Devuelve las URLs de las fotos de un proyecto (cacheado)
     const cache = {};
     const getImages = (id) => {
       if (cache[id]) return cache[id];
       cache[id] = (async () => {
-        const { folders, files } = projectData[id];
-        for (const folder of folders) {
-          const first = await findImage(folder, files[0]);
-          if (!first) continue;
-          const rest = await Promise.all(files.slice(1).map((n) => findImage(folder, n)));
-          return [first, ...rest.filter(Boolean)];
+        const m = await getManifest();
+        const keys = Object.keys(m);
+        for (const f of projectData[id].folders) {
+          const key = keys.find((k) => k.toLowerCase() === f.toLowerCase());
+          if (key && m[key].length) {
+            return m[key].map((p) => p.split('/').map(encodeURIComponent).join('/'));
+          }
         }
         return [];
       })();
       return cache[id];
     };
+
+    // ====== CARRUSEL DEL HERO ======
+    (async () => {
+      const box = document.getElementById('heroCarousel');
+      const track = document.getElementById('heroTrack');
+      const dotsBox = document.getElementById('heroDots');
+
+      const slides = [];
+      for (const id of Object.keys(projectData)) {
+        const list = await getImages(id);
+        if (list.length) slides.push({ id, src: list[0], data: projectData[id] });
+      }
+      if (!slides.length) { box.style.display = 'none'; return; }
+
+      slides.forEach((s, i) => {
+        const el = document.createElement('div');
+        el.className = 'relative min-w-full h-full cursor-pointer';
+        el.setAttribute('role', 'group');
+        el.setAttribute('aria-label', `${i + 1} de ${slides.length}`);
+        el.innerHTML = `
+          <img src="${s.src}" alt="${s.data.title}" class="w-full h-full object-cover" ${i === 0 ? '' : 'loading="lazy"'}>
+          <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(33,31,26,.65), rgba(33,31,26,0) 50%)"></div>
+          <div class="absolute left-6 bottom-6 md:left-10 md:bottom-9 right-24 text-white">
+            <span class="text-[11px] uppercase tracking-widest opacity-90 block mb-1">${s.data.meta}</span>
+            <h2 class="font-serif text-2xl md:text-4xl font-normal tracking-tight mb-2">${s.data.title}</h2>
+            <span class="text-xs font-bold uppercase tracking-wider">Ver proyecto →</span>
+          </div>`;
+        el.addEventListener('click', () => openProjectModal(s.id));
+        track.appendChild(el);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Ir a ${s.data.title}`);
+        dot.className = 'h-2 rounded-full bg-white';
+        dot.addEventListener('click', (e) => { e.stopPropagation(); go(i); restart(); });
+        dotsBox.appendChild(dot);
+      });
+
+      let cur = 0, timer = null;
+      const paint = () => {
+        track.style.transform = `translateX(-${cur * 100}%)`;
+        Array.from(dotsBox.children).forEach((d, i) => {
+          d.style.width = i === cur ? '22px' : '8px';
+          d.style.opacity = i === cur ? '1' : '.55';
+        });
+      };
+      const go = (i) => { cur = (i + slides.length) % slides.length; paint(); };
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = () => { if (!reduce && slides.length > 1) timer = setInterval(() => go(cur + 1), 5000); };
+      const stop = () => { clearInterval(timer); timer = null; };
+      const restart = () => { stop(); start(); };
+
+      document.getElementById('heroPrev').addEventListener('click', () => { go(cur - 1); restart(); });
+      document.getElementById('heroNext').addEventListener('click', () => { go(cur + 1); restart(); });
+      box.addEventListener('mouseenter', stop);
+      box.addEventListener('mouseleave', start);
+
+      // Deslizar con el dedo en el celular
+      let x0 = null;
+      box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (x0 !== null) {
+          const dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+        }
+        x0 = null; start();
+      });
+
+      if (slides.length < 2) {
+        document.getElementById('heroPrev').style.display = 'none';
+        document.getElementById('heroNext').style.display = 'none';
+        dotsBox.style.display = 'none';
+      }
+      paint();
+      start();
+    })();
 
     // Portadas
     document.querySelectorAll('img[data-cover]').forEach(async (img) => {
