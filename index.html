@@ -1,4 +1,32 @@
 <!DOCTYPE html>
+<!--
+=====================================================================
+  ESTUDIO HZ - COMO AGREGAR UNA OBRA NUEVA  (leer antes de editar)
+=====================================================================
+  Sitio estatico en GitHub Pages. Las fotos NO se listan en ningun
+  archivo: el JS busca images/<carpeta>/1.jpg, 2.jpg, 3.jpg... solo.
+  (acepta 01.jpg, 02.jpg; extensiones jpg/JPG/jpeg/png/webp; admite saltos)
+
+  1) Crear images/nombre-de-la-obra/ y guardar las fotos numeradas.
+     El nombre de la carpeta va en minusculas, sin espacios ni tildes
+     (GitHub distingue mayusculas).
+  2) OPTIMIZAR LAS FOTOS: doble clic en optimizar-fotos.bat (en la raiz
+     del repo). Achica a 2000 px / calidad 82 y guarda los originales en
+     ..\fotos-originales-estudiohz. Los renders crudos pesan 20-40 MB y
+     sin este paso la web carga lenta o no muestra las fotos.
+  3) En el codigo JS del final, dentro de projectData, copiar un bloque y
+     completar: carpeta, destacadas, title, meta, surface, location, desc.
+       - carpeta:    nombre exacto de la carpeta dentro de /images
+       - destacadas: nros de foto para el carrusel de portada, ej. [1] o [1, 3]
+     El orden de los bloques es el orden en la web.
+  4) GitHub Desktop: commit + push. Esperar 1-2 min y recargar con Ctrl+F5.
+
+  Para una IA que reciba este archivo: no inventar un images/index.json
+  ni listas de fotos; solo agregar el bloque en projectData. No tocar el
+  resto salvo que se pida. Si una obra no muestra fotos, revisar nombre
+  de carpeta, numeracion y que las fotos pesen menos de ~1.5 MB.
+=====================================================================
+-->
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
