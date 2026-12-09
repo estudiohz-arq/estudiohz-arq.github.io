@@ -10,8 +10,13 @@
   1) Crear images/nombre-de-la-obra/ y guardar las fotos numeradas.
      El nombre de la carpeta va en minusculas, sin espacios ni tildes
      (GitHub distingue mayusculas).
-  2) OPTIMIZAR LAS FOTOS: doble clic en optimizar-fotos.bat (en la raiz
-     del repo). Achica a 2000 px / calidad 82 y guarda los originales en
+  2) OPTIMIZAR LAS FOTOS. Hay dos capas (conviene tener las dos):
+     a) RECOMENDADO, antes del push: doble clic en optimizar-fotos.bat (en
+        la raiz del repo). Asi no se suben archivos de 30 MB.
+     b) RESPALDO AUTOMATICO: .github/workflows/optimizar-fotos.yml; GitHub
+        achica solo las fotos nuevas despues de cada push. Luego hay que
+        hacer Fetch/Pull en GitHub Desktop para bajar las fotos achicadas.
+     Detalle de (a): Achica a 2000 px / calidad 82 y guarda los originales en
      ..\fotos-originales-estudiohz. Los renders crudos pesan 20-40 MB y
      sin este paso la web carga lenta o no muestra las fotos.
   3) En el codigo JS del final, dentro de projectData, copiar un bloque y
