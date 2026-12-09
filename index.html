@@ -612,7 +612,7 @@
     if (typeof window.track !== 'function') window.track = function () {};
 
     // ====== LECTURA AUTOMÁTICA DE FOTOS ======
-    // Busca images/<carpeta>/1.jpg, 2.jpg, 3.jpg… hasta que falta una.
+    // Busca images/<carpeta>/1.jpg, 2.jpg, 3.jpg… (acepta saltos en la numeración).
     // También acepta 01.jpg, 02.jpg… y las extensiones jpg, JPG, jpeg, png, webp.
     const IMG_BASE = 'images/';
     const EXTS = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
@@ -632,7 +632,7 @@
         const folder = projectData[id].carpeta;
         const combos = [];
         if (patterns[id]) combos.push(patterns[id]);
-        for (const pad of [false, true]) for (const ext of EXTS) combos.push({ pad, ext });
+        else for (const pad of [false, true]) for (const ext of EXTS) combos.push({ pad, ext });
         for (const c of combos) {
           const url = `${IMG_BASE}${folder}/${numName(n, c.pad)}.${c.ext}`;
           if (await probe(url)) { patterns[id] = c; return url; }
@@ -643,11 +643,12 @@
 
     const allCache = {};
     const getImages = (id) => allCache[id] ||= (async () => {
+      // Tolera saltos en la numeración (ej. 01, 07, 09): corta tras 12 faltantes seguidas
       const list = [];
-      for (let n = 1; n <= 60; n++) {
+      let misses = 0;
+      for (let n = 1; n <= 80 && misses < 12; n++) {
         const url = await findImage(id, n);
-        if (!url) break;
-        list.push(url);
+        if (url) { list.push(url); misses = 0; } else { misses++; }
       }
       return list;
     })();
