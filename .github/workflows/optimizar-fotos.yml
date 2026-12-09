@@ -1,0 +1,59 @@
+# Estudio HZ - Achica automaticamente las fotos de /images al hacer push.
+# - Solo procesa fotos JPG nuevas o modificadas en ese push
+# - Lado mas largo maximo 2000 px, calidad 82
+# - Despues de correr, hacer "Fetch origin / Pull" en GitHub Desktop para bajar las fotos achicadas
+name: Optimizar fotos
+
+on:
+  push:
+    paths:
+      - 'images/**'
+
+permissions:
+  contents: write
+
+jobs:
+  optimizar:
+    runs-on: ubuntu-latest
+    # evita que la propia correccion dispare otra vuelta
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Instalar ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Achicar fotos pesadas
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            FILES=$(git ls-files 'images/*')
+          else
+            FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- 'images/')
+          fi
+          echo "$FILES" | while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            case "${f,,}" in *.jpg|*.jpeg) ;; *) continue ;; esac
+            size=$(stat -c%s "$f")
+            dims=$(identify -format "%w %h" "$f[0]")
+            w=${dims% *}; h=${dims#* }
+            max=$(( w > h ? w : h ))
+            if [ "$size" -gt 1572864 ] || [ "$max" -gt 2000 ]; then
+              mogrify -auto-orient -resize 2000x2000\> -quality 82 -strip "$f"
+              echo "OK: $f ${w}x${h} ($size bytes) -> $(stat -c%s "$f") bytes"
+            fi
+          done
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          if git diff --cached --quiet; then
+            echo "Nada para optimizar"
+          else
+            git commit -m "Optimizar fotos automaticamente [skip ci]"
+            git push
+          fi
