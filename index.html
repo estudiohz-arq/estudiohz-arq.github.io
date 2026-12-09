@@ -326,67 +326,7 @@
         <span class="text-xs text-stone-500 uppercase tracking-widest hidden md:block">Selección 2024 - 2026</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Project 1 -->
-        <div onclick="openProjectModal('project1')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project1" alt="CS 85" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">CS 85</h3>
-        </div>
-
-        <!-- Project 2 -->
-        <div onclick="openProjectModal('project2')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project2" alt="Chacras de la Reserva" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Chacras de la Reserva</h3>
-        </div>
-
-        <!-- Project 3 -->
-        <div onclick="openProjectModal('project3')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project3" alt="Bali Ecoislandia" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Escobar · Anteproyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Bali Ecoislandia</h3>
-        </div>
-
-        <!-- Project 4 -->
-        <div onclick="openProjectModal('project4')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project4" alt="Lujan L4" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Luján · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Lujan L4</h3>
-        </div>
-
-        <!-- Project 5 -->
-        <div onclick="openProjectModal('project5')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project5" alt="Barrio Alameda" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Barrio Alameda</h3>
-        </div>
-
-        <!-- Project 6 -->
-        <div onclick="openProjectModal('project6')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project6" alt="Barrio Cazal" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires - Escobar · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Barrio Cazal</h3>
-        </div>
-      </div>
+      <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
     </section>
 
     <!-- PROCESO -->
@@ -439,7 +379,7 @@
           </ul>
         </div>
         <div class="bg-stone-200 aspect-[4/3] rounded-xl overflow-hidden">
-          <img data-cover="project2" alt="Vivienda proyectada por Estudio HZ" class="w-full h-full object-cover grayscale">
+          <img data-cover="chacras" alt="Vivienda proyectada por Estudio HZ" class="w-full h-full object-cover grayscale">
         </div>
       </div>
     </section>
@@ -627,70 +567,122 @@
     gmailLink.target = '_blank';
     gmailLink.rel = 'noopener';
 
-    // folders: nombres posibles de la carpeta dentro de /images (no distingue mayúsculas).
-    // Las fotos se leen solas de images/index.json (generado con actualizar-imagenes.bat).
+    // =====================================================================
+    //  PROYECTOS  ·  para agregar una obra nueva:
+    //   1) crear la carpeta  images/nombre-de-la-obra/  con 1.jpg, 2.jpg, 3.jpg…
+    //   2) copiar uno de los bloques de abajo y completar los datos
+    //  - carpeta:    nombre EXACTO de la carpeta dentro de /images (GitHub distingue mayúsculas)
+    //  - destacadas: números de las fotos que salen en el carrusel de portada, ej. [1] o [1, 3]
+    //  El orden de acá es el orden en la web.
+    // =====================================================================
     const projectData = {
-      project1: {
-        title: "CS 85", meta: "Buenos Aires · Proyecto",
-        surface: "Consultar superficie", location: "Buenos Aires",
-        desc: "Desarrollo volumétrico enfocado en la pureza de líneas y la optimización de la luz natural. El proyecto resuelve la planta en torno a patios internos que conectan visualmente las áreas sociales con el exterior.",
-        folders: ["cs-85", "cs85"]
-      },
-      project2: {
+      chacras: {
+        carpeta: "chacras-de-la-reserva-156", destacadas: [1],
         title: "Chacras de la Reserva", meta: "Buenos Aires · Proyecto",
         surface: "120 m² cubiertos · 50 m² semicubiertos", location: "Buenos Aires",
-        desc: "Vivienda unifamiliar planteada en una sola planta con una fuerte integración al entorno natural. El diseño prioriza espacios amplios, visuales limpias hacia el paisaje y galerías exteriores que extienden el área social.",
-        folders: ["chacras-de-la-reserva-156", "chacras-de-la-reserva"]
+        desc: "Vivienda unifamiliar planteada en una sola planta con una fuerte integración al entorno natural. El diseño prioriza espacios amplios, visuales limpias hacia el paisaje y galerías exteriores que extienden el área social."
       },
-      project3: {
+      bali: {
+        carpeta: "bali-ecoislandia", destacadas: [1],
         title: "Bali Ecoislandia", meta: "Escobar · Anteproyecto",
         surface: "Consultar superficie", location: "Escobar",
-        desc: "Anteproyecto residencial con criterios bioclimáticos e integración paisajística en Escobar. Uso de envolventes eficientes y ventilaciones cruzadas controladas.",
-        folders: ["bali-ecoislandia"]
+        desc: "Anteproyecto residencial con criterios bioclimáticos e integración paisajística en Escobar. Uso de envolventes eficientes y ventilaciones cruzadas controladas."
       },
-      project4: {
+      lujan: {
+        carpeta: "lujan-l4", destacadas: [1],
         title: "Lujan L4", meta: "Luján · Proyecto",
         surface: "120 m² cubiertos · 60 m² semicubiertos", location: "Luján",
-        desc: "Vivienda moderna de una sola planta. Estructura sintética y volúmenes puros en relación directa con el entorno.",
-        folders: ["lujan-l4", "lujan"]
+        desc: "Vivienda moderna de una sola planta. Estructura sintética y volúmenes puros en relación directa con el entorno."
       },
-      project5: {
+      alameda: {
+        carpeta: "barrio-alameda", destacadas: [1],
         title: "Barrio Alameda", meta: "Buenos Aires · Proyecto",
         surface: "200 m² cubiertos · 100 m² semicubiertos", location: "Buenos Aires",
-        desc: "Proyecto residencial en barrio cerrado con estudio integral de fachadas, organización espacial y diseño interior.",
-        folders: ["barrio-alameda-244", "barrio-alameda"]
+        desc: "Proyecto residencial en barrio cerrado con estudio integral de fachadas, organización espacial y diseño interior."
       },
-      project6: {
+      cazal: {
+        carpeta: "cazal-235", destacadas: [1],
         title: "Barrio Cazal", meta: "Buenos Aires - Escobar · Proyecto",
         surface: "200 m² cubiertos · 35 m² semicubiertos", location: "Buenos Aires - Escobar",
-        desc: "Desarrollo y visualización espacial de vivienda contemporánea en entorno natural de Escobar. Énfasis en la espacialidad y materialidad.",
-        folders: ["cazal-235", "cazal"]
+        desc: "Desarrollo y visualización espacial de vivienda contemporánea en entorno natural de Escobar. Énfasis en la espacialidad y materialidad."
       }
     };
 
-    // Lee la lista de fotos generada por actualizar-imagenes.bat
-    let manifestPromise;
-    const getManifest = () => manifestPromise ||= fetch('images/index.json?v=' + Date.now())
-      .then((r) => r.json())
-      .catch(() => ({}));
+    // Si no existe tracking.js, que el formulario igual funcione
+    if (typeof window.track !== 'function') window.track = function () {};
 
-    // Devuelve las URLs de las fotos de un proyecto (cacheado)
-    const cache = {};
-    const getImages = (id) => {
-      if (cache[id]) return cache[id];
-      cache[id] = (async () => {
-        const m = await getManifest();
-        const keys = Object.keys(m);
-        for (const f of projectData[id].folders) {
-          const key = keys.find((k) => k.toLowerCase() === f.toLowerCase());
-          if (key && m[key].length) {
-            return m[key].map((p) => p.split('/').map(encodeURIComponent).join('/'));
-          }
+    // ====== LECTURA AUTOMÁTICA DE FOTOS ======
+    // Busca images/<carpeta>/1.jpg, 2.jpg, 3.jpg… hasta que falta una.
+    // También acepta 01.jpg, 02.jpg… y las extensiones jpg, JPG, jpeg, png, webp.
+    const IMG_BASE = 'images/';
+    const EXTS = ['jpg', 'JPG', 'jpeg', 'png', 'webp'];
+    const probe = (url) => new Promise((res) => {
+      const i = new Image();
+      i.onload = () => res(true);
+      i.onerror = () => res(false);
+      i.src = url;
+    });
+    const patterns = {};
+    const found = {};
+    const numName = (n, pad) => (pad ? String(n).padStart(2, '0') : String(n));
+
+    const findImage = (id, n) => {
+      const key = id + ':' + n;
+      return found[key] ||= (async () => {
+        const folder = projectData[id].carpeta;
+        const combos = [];
+        if (patterns[id]) combos.push(patterns[id]);
+        for (const pad of [false, true]) for (const ext of EXTS) combos.push({ pad, ext });
+        for (const c of combos) {
+          const url = `${IMG_BASE}${folder}/${numName(n, c.pad)}.${c.ext}`;
+          if (await probe(url)) { patterns[id] = c; return url; }
         }
-        return [];
+        return null;
       })();
-      return cache[id];
     };
+
+    const allCache = {};
+    const getImages = (id) => allCache[id] ||= (async () => {
+      const list = [];
+      for (let n = 1; n <= 60; n++) {
+        const url = await findImage(id, n);
+        if (!url) break;
+        list.push(url);
+      }
+      return list;
+    })();
+
+    // ====== TARJETAS DE PROYECTOS ======
+    const grid = document.getElementById('projectGrid');
+    Object.entries(projectData).forEach(([id, p]) => {
+      const card = document.createElement('div');
+      card.className = 'project-card group cursor-pointer';
+      card.addEventListener('click', () => openProjectModal(id));
+      card.innerHTML = `
+        <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
+          <img data-cover="${id}" alt="${p.title}" class="w-full h-full object-cover rounded-xl">
+          <span class="hover-tag">Ver galería del proyecto →</span>
+        </div>
+        <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">${p.meta}</span>
+        <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">${p.title}</h3>`;
+      grid.appendChild(card);
+    });
+
+    // Portadas (primera foto de cada carpeta)
+    document.querySelectorAll('img[data-cover]').forEach(async (img) => {
+      const url = projectData[img.dataset.cover] && await findImage(img.dataset.cover, 1);
+      if (url) {
+        img.src = url;
+      } else {
+        img.style.display = 'none';
+        const wrap = img.parentElement;
+        wrap.classList.add('flex', 'items-center', 'justify-center');
+        const ph = document.createElement('span');
+        ph.className = 'text-xs uppercase tracking-widest text-stone-400';
+        ph.textContent = 'Próximamente';
+        wrap.prepend(ph);
+      }
+    });
 
     // ====== CARRUSEL DEL HERO ======
     (async () => {
@@ -698,11 +690,13 @@
       const track = document.getElementById('heroTrack');
       const dotsBox = document.getElementById('heroDots');
 
-      const slides = [];
+      const jobs = [];
       for (const id of Object.keys(projectData)) {
-        const list = await getImages(id);
-        if (list.length) slides.push({ id, src: list[0], data: projectData[id] });
+        for (const n of (projectData[id].destacadas || [1])) {
+          jobs.push(findImage(id, n).then((src) => src && { id, src, data: projectData[id] }));
+        }
       }
+      const slides = (await Promise.all(jobs)).filter(Boolean);
       if (!slides.length) { box.style.display = 'none'; return; }
 
       slides.forEach((s, i) => {
@@ -767,22 +761,6 @@
       paint();
       start();
     })();
-
-    // Portadas
-    document.querySelectorAll('img[data-cover]').forEach(async (img) => {
-      const list = await getImages(img.dataset.cover);
-      if (list.length) {
-        img.src = list[0];
-      } else {
-        img.style.display = 'none';
-        const wrap = img.parentElement;
-        wrap.classList.add('flex', 'items-center', 'justify-center');
-        const ph = document.createElement('span');
-        ph.className = 'text-xs uppercase tracking-widest text-stone-400';
-        ph.textContent = 'Próximamente';
-        wrap.prepend(ph);
-      }
-    });
 
     const modal = document.getElementById('projectModal');
 
