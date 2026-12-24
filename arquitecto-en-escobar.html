@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitecto en Escobar: casas y reformas · Estudio HZ</title>
+  <meta name="description" content="Arquitecto en Escobar para casas en barrio cerrado, ampliaciones y reformas. Mirá nuestros proyectos en Barrio Cazal y Bali Ecoislandia.">
+  <link rel="canonical" href="https://estudiohz-arq.github.io/arquitecto-en-escobar.html">
+  <meta name="theme-color" content="#f6f4ef">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Estudio HZ">
+  <meta property="og:url" content="https://estudiohz-arq.github.io/arquitecto-en-escobar.html">
+  <meta property="og:title" content="Arquitecto en Escobar · Estudio HZ">
+  <meta property="og:description" content="Arquitecto en Escobar para casas en barrio cerrado, ampliaciones y reformas. Mirá nuestros proyectos en Barrio Cazal y Bali Ecoislandia.">
+  <meta property="og:image" content="https://estudiohz-arq.github.io/images/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Seguimiento de anuncios (se configura en tracking.js) -->
+  <script src="tracking.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            sand: {
+              50: '#fbf9f6',
+              100: '#f4efe6',
+              200: '#e5d9c5',
+              800: '#5a5347',
+              900: '#38332b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-color: #f6f4ef;
+      --card-bg: #ffffff;
+      --text-main: #211f1a;
+      --text-muted: #6b6559;
+      --accent: #9a4b2e;
+      --accent-soft: #b8623f;
+      --border-color: #e3ddcd;
+    }
+    html { scroll-padding-top: 40px; }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-serif {
+      font-family: 'Fraunces', serif;
+    }
+    ::selection {
+      background: #e5d9c5;
+    }
+    a, button {
+      transition: all .25s ease;
+    }
+    .modal {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-gallery img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 1rem;
+      border-radius: 6px;
+    }
+    .modal-gallery img.loading {
+      width: 100%;
+      min-height: 280px;
+      background: #ece7db;
+    }
+    .project-card .img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card .img-wrap img {
+      transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+      filter: grayscale(15%);
+    }
+    .project-card:hover .img-wrap img {
+      transform: scale(1.06);
+      filter: grayscale(0%);
+    }
+    .project-card .img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(33,31,26,.55), rgba(33,31,26,0) 45%);
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    .project-card:hover .img-wrap::after {
+      opacity: 1;
+    }
+    .project-card .hover-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 2;
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all .35s ease;
+    }
+    .project-card:hover .hover-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .btn-primary {
+      background: var(--text-main);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+    .btn-accent {
+      background: var(--accent);
+    }
+    .btn-accent:hover {
+      background: var(--accent-soft);
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, .project-card .img-wrap img {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Estudio HZ",
+    "description": "Estudio de arquitectura y visualización: anteproyectos, proyectos, reformas y dirección de obra.",
+    "url": "https://estudiohz-arq.github.io/",
+    "telephone": "+5491164675558",
+    "email": "hzstudio.arq@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" },
+    "areaServed": ["Escobar", "Luján", "Tres de Febrero", "Zona Norte", "Zona Oeste", "Ciudad Autónoma de Buenos Aires"],
+    "sameAs": ["https://www.instagram.com/estudiohz_/"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Estudio HZ", "item": "https://estudiohz-arq.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Arquitecto en Escobar", "item": "https://estudiohz-arq.github.io/arquitecto-en-escobar.html"}]}
+  </script>
+</head>
+<body class="antialiased selection:bg-stone-200">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-[#f6f4ef]/85 backdrop-blur-md border-b border-[#e3ddcd]">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="text-xl font-semibold tracking-tight uppercase font-serif">Estudio <span style="color:var(--accent)">HZ</span></a>
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-stone-600">
+        <a href="index.html#servicios" class="hover:text-stone-900 transition">Servicios</a>
+        <a href="#proyectos" class="hover:text-stone-900 transition">Proyectos</a>
+        <a href="index.html#proceso" class="hover:text-stone-900 transition">Proceso</a>
+        <a href="index.html#estudio" class="hover:text-stone-900 transition">El Estudio</a>
+        <a href="index.html#faq" class="hover:text-stone-900 transition">FAQ</a>
+        <a href="#contacto" class="hover:text-stone-900 transition">Contacto</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5491164675558" target="_blank" rel="noopener" data-track="header" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-wider btn-primary text-white rounded-full transition">
+          WhatsApp Directo
+        </a>
+        <button id="menuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full border border-stone-300" aria-label="Abrir menú">
+          <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- MOBILE NAV -->
+    <div id="mobileNav" class="hidden lg:hidden border-t border-[#e3ddcd] bg-[#f6f4ef]">
+      <div class="px-6 py-6 flex flex-col gap-5 text-base font-medium">
+        <a href="index.html#servicios" class="mobile-link">Servicios</a>
+        <a href="#proyectos" class="mobile-link">Proyectos</a>
+        <a href="index.html#proceso" class="mobile-link">Proceso</a>
+        <a href="index.html#estudio" class="mobile-link">El Estudio</a>
+        <a href="index.html#faq" class="mobile-link">FAQ</a>
+        <a href="#contacto" class="mobile-link">Contacto</a>
+        <a href="https://wa.me/5491164675558" target="_blank" rel="noopener" data-track="menu-movil" class="inline-flex items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-wider btn-primary text-white rounded-full">WhatsApp Directo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20">
+    <!-- HERO -->
+    <section class="max-w-7xl mx-auto px-6 py-24 md:py-32">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest mb-4 block" style="color:var(--accent)">Estudio HZ en Escobar</span>
+        <h1 class="text-4xl md:text-6xl font-normal tracking-tight leading-[1.08] mb-8">
+          Arquitecto en Escobar para la casa que querés construir.
+        </h1>
+        <p class="text-lg text-stone-600 font-normal leading-relaxed mb-10 max-w-xl">
+          Proyectamos casas en barrios cerrados y lotes de Escobar. Ves tu casa en 3D antes de empezar la obra.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://wa.me/5491164675558?text=Hola!%20Quiero%20consultar%20por%20un%20proyecto%20en%20Escobar." target="_blank" rel="noopener" data-track="hero" class="px-8 py-4 btn-accent text-white text-xs font-bold uppercase tracking-wider rounded-full transition">
+            Consulta inicial sin compromiso
+          </a>
+          <a href="#proyectos" class="px-8 py-4 border border-stone-300 text-stone-900 text-xs font-bold uppercase tracking-wider rounded-full hover:border-stone-900 transition">
+            Ver Proyectos
+          </a>
+        </div>
+        <p class="mt-8 text-[11px] uppercase tracking-widest text-stone-500">
+          Arquitecto FADU UBA · Maestro Mayor de Obras · Zona Norte, Zona Oeste y CABA
+        </p>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="max-w-7xl mx-auto px-6 py-16 border-t border-[#e3ddcd]">
+      <div class="flex justify-between items-end mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest mb-2 block" style="color:var(--accent)">Portafolio</span>
+          <h2 class="text-3xl font-normal tracking-tight">Proyectos en Escobar</h2>
+        </div>
+      </div>
+
+      <div id="projectGrid" data-obras="cazal,bali" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- CONTENIDO PROPIO DE ESTA PÁGINA -->
+    <section class="max-w-7xl mx-auto px-6 py-20 border-t border-[#e3ddcd]">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest mb-2 block" style="color:var(--accent)">Cómo trabajamos en la zona</span>
+          <h2 class="text-3xl font-normal tracking-tight mb-5">Dos proyectos en Escobar, dos maneras de habitar el lugar</h2>
+          <p class="text-stone-600 leading-relaxed">Barrio Cazal es una casa de 200 m² cubiertos y 35 m² semicubiertos en dos plantas, abierta hacia el agua. Bali Ecoislandia es un anteproyecto en una sola planta, pensado para aprovechar el sol y la ventilación natural.</p>
+        </div>
+        <ul class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <li>
+            <h3 class="text-lg font-medium mb-2">Primero, el reglamento</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">Cada barrio cerrado define retiros, alturas, superficie y materiales. Lo revisamos antes de dibujar para no rehacer el proyecto después.</p>
+          </li>
+          <li>
+            <h3 class="text-lg font-medium mb-2">El terreno y el agua</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">En lotes bajos o cerca del agua, los niveles del terreno condicionan la casa. Los tenemos en cuenta desde el anteproyecto.</p>
+          </li>
+          <li>
+            <h3 class="text-lg font-medium mb-2">Sol, verde y vistas</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">Ubicamos los ambientes según la orientación y el paisaje del lote, con galerías y ventanas donde más se aprovechan.</p>
+          </li>
+          <li>
+            <h3 class="text-lg font-medium mb-2">Qué traer a la primera consulta</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">La ubicación del lote, el reglamento del barrio si ya lo tenés, y una idea de los ambientes y del presupuesto.</p>
+          </li>
+        </ul>
+      </div>
+      <p class="mt-10 text-sm text-stone-600">También podés ver <a href="proyecto-casa.html" class="underline underline-offset-4 hover:text-stone-900">casas en barrio cerrado</a>, <a href="reformas.html" class="underline underline-offset-4 hover:text-stone-900">reformas y ampliaciones</a> o <a href="index.html#proyectos" class="underline underline-offset-4 hover:text-stone-900">todos los proyectos</a>.</p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="max-w-7xl mx-auto px-6 py-24 border-t border-[#e3ddcd]">
+      <div class="max-w-xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest mb-4 block" style="color:var(--accent)">Hablemos</span>
+          <h2 class="text-4xl font-normal tracking-tight mb-4">Contanos tu proyecto</h2>
+          <p class="text-stone-600">Respondé estas preguntas y te escribimos por WhatsApp con una primera orientación. Sin compromiso.</p>
+        </div>
+
+        <form id="leadForm" class="bg-white border border-[#e3ddcd] rounded-xl p-8 space-y-5">
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-2" for="f-nombre">Tu nombre</label>
+            <input id="f-nombre" name="nombre" required class="w-full border border-stone-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-stone-900">
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-2" for="f-tipo">¿Qué necesitás?</label>
+            <select id="f-tipo" name="tipo" required class="w-full border border-stone-300 rounded-lg px-4 py-3 text-sm bg-white focus:outline-none focus:border-stone-900">
+              <option value="" disabled selected>Elegí una opción</option>
+              <option data-key="proyecto" value="Proyecto para un lote">Proyecto para un lote</option>
+              <option data-key="reforma" value="Reforma o ampliación">Reforma o ampliación</option>
+              <option data-key="anteproyecto" value="Anteproyecto con imágenes 3D">Anteproyecto con imágenes 3D</option>
+              <option data-key="obra" value="Dirección de obra">Dirección de obra</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-2" for="f-ubic">Ubicación (barrio o localidad)</label>
+            <input id="f-ubic" name="ubicacion" required placeholder="Ej: Escobar, Ramos Mejía, Palermo…" class="w-full border border-stone-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-stone-900">
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-2" for="f-m2">Superficie aproximada (m²)</label>
+            <input id="f-m2" name="m2" placeholder="Ej: 180" class="w-full border border-stone-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-stone-900">
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wider text-stone-500 block mb-2" for="f-plazo">¿Cuándo querés empezar?</label>
+            <select id="f-plazo" name="plazo" required class="w-full border border-stone-300 rounded-lg px-4 py-3 text-sm bg-white focus:outline-none focus:border-stone-900">
+              <option value="" disabled selected>Elegí una opción</option>
+              <option>Lo antes posible</option>
+              <option>En 3 a 6 meses</option>
+              <option>Estoy evaluando opciones</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full px-8 py-4 btn-accent text-white text-xs font-bold uppercase tracking-wider rounded-full transition">
+            Enviar por WhatsApp
+          </button>
+          <p class="text-[11px] text-stone-400 text-center">Se abre WhatsApp con tus datos cargados. No guardamos tus datos en este sitio. Medimos las visitas con Google Analytics (ver <a href="privacidad.html" class="underline">Política de privacidad</a>).</p>
+        </form>
+
+        <p class="mt-8 text-center text-sm text-stone-500">
+          O escribinos directo:
+          <a href="mailto:hzstudio.arq@gmail.com" class="underline">hzstudio.arq@gmail.com</a> ·
+          <a href="https://www.instagram.com/estudiohz_/" target="_blank" rel="noopener" class="underline">@estudiohz_</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#e3ddcd] py-12">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-stone-500">
+      <div class="flex flex-col md:flex-row items-center gap-2 md:gap-6">
+        <p>© 2026 Estudio HZ. Todos los derechos reservados.</p>
+        <a href="privacidad.html" class="underline hover:text-stone-900">Política de privacidad</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="linkWhatsapp" href="https://wa.me/5491164675558" target="_blank" rel="noopener" data-track="footer" aria-label="WhatsApp" class="social w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-[color:var(--accent)] hover:border-[color:var(--accent)] hover:text-white">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a id="linkInstagram" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="social w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-[color:var(--accent)] hover:border-[color:var(--accent)] hover:text-white">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a id="linkGmail" href="#" aria-label="Gmail" class="social w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-stone-700 hover:bg-[color:var(--accent)] hover:border-[color:var(--accent)] hover:text-white">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+      <p>Buenos Aires, Argentina</p>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a href="https://wa.me/5491164675558?text=Hola!%20Vi%20su%20web%20y%20quiero%20consultar." target="_blank" rel="noopener" data-track="flotante"
+     aria-label="Escribinos por WhatsApp"
+     class="fixed bottom-5 right-5 z-40 btn-accent text-white rounded-full shadow-lg flex items-center gap-2 pl-4 pr-5 py-3 text-xs font-bold uppercase tracking-wider">
+    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Escribinos
+  </a>
+
+  <!-- MODAL -->
+  <div id="projectModal" class="modal fixed inset-0 z-50 bg-black/70 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-3xl rounded-xl overflow-hidden shadow-2xl relative my-8 max-h-[90vh] flex flex-col">
+      <div class="p-6 border-b border-stone-200 flex justify-between items-center bg-white sticky top-0 z-10">
+        <div>
+          <span id="modalMeta" class="text-[11px] uppercase tracking-wider font-semibold block mb-1" style="color:var(--accent)"></span>
+          <h3 id="modalTitle" class="text-2xl font-normal tracking-tight text-stone-900 font-serif"></h3>
+        </div>
+        <button onclick="closeProjectModal()" class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center hover:bg-stone-200 transition text-stone-700">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-6">
+        <p id="modalDesc" class="text-stone-600 leading-relaxed"></p>
+
+        <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 grid grid-cols-2 gap-4 text-xs">
+          <div>
+            <span class="text-stone-400 block mb-1 uppercase tracking-wider font-semibold">Superficie</span>
+            <span id="specService" class="font-medium text-stone-800">Proyecto</span>
+          </div>
+          <div>
+            <span class="text-stone-400 block mb-1 uppercase tracking-wider font-semibold">Ubicación</span>
+            <span id="specLocation" class="font-medium text-stone-800">Buenos Aires</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-stone-400 font-semibold mb-4">Galería del Proyecto</h4>
+          <div id="modalGallery" class="modal-gallery space-y-4"></div>
+        </div>
+      </div>
+
+      <div class="p-6 border-t border-stone-200 bg-stone-50 flex justify-end sticky bottom-0">
+        <a id="modalCta" href="#" target="_blank" rel="noopener" data-track="modal-proyecto" class="w-full sm:w-auto px-6 py-3 btn-accent text-white text-xs font-bold uppercase tracking-wider rounded-full transition text-center">
+          Consultar por WhatsApp sobre este proyecto
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script src="obras.js"></script>
+  <script>
+    // ====== COMPLETAR TUS DATOS ======
+    const INSTAGRAM_URL = "https://www.instagram.com/estudiohz_/";
+    const EMAIL = "hzstudio.arq@gmail.com";
+    // =================================
+
+    document.getElementById('linkInstagram').href = INSTAGRAM_URL;
+    const gmailLink = document.getElementById('linkGmail');
+    gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent('Consulta desde la web')}`;
+    gmailLink.target = '_blank';
+    gmailLink.rel = 'noopener';
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // ====== FORMULARIO: arma el mensaje y abre WhatsApp ======
+    const leadForm = document.getElementById('leadForm');
+    if (leadForm) {
+      // Preselección por URL: ?tipo=reforma | proyecto | anteproyecto | obra
+      const preset = new URLSearchParams(location.search).get('tipo') || 'proyecto';
+      if (preset) {
+        const opt = Array.from(leadForm.tipo.options).find((o) => o.dataset.key === preset);
+        if (opt) leadForm.tipo.value = opt.value;
+      }
+
+      leadForm.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const d = Object.fromEntries(new FormData(leadForm));
+        const msg = [
+          `Hola! Soy ${d.nombre}.`,
+          `Necesito: ${d.tipo}`,
+          `Ubicación: ${d.ubicacion}`,
+          `Superficie aprox.: ${d.m2 ? d.m2 + ' m²' : 'a definir'}`,
+          `Plazo: ${d.plazo}`,
+          `(Consulta desde la web)`
+        ].join('\n');
+        track('Lead', 'generate_lead', { tipo: d.tipo, zona: d.ubicacion });
+        window.open(`https://wa.me/5491164675558?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+    }
+  </script>
+</body>
+</html>

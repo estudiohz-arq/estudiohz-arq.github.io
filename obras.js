@@ -25,7 +25,7 @@ const projectData = {
   },
   lujan: {
     carpeta: "lujan-l4", destacadas: [1],
-    title: "Lujan L4", meta: "Luján · Proyecto",
+    title: "Luján L4", meta: "Luján · Proyecto",
     surface: "120 m² cubiertos · 60 m² semicubiertos", location: "Luján",
     desc: "Vivienda moderna de una sola planta. Estructura sintética y volúmenes puros en relación directa con el entorno."
   },
@@ -74,14 +74,15 @@ const COMBOS = [];
 for (const ext of ['jpg', 'JPG', 'jpeg', 'png', 'webp']) for (const pad of [true, false]) COMBOS.push({ pad, ext });
 
 // Pregunta si la foto existe sin descargarla
+const probeImage = (url) => new Promise((res) => {
+  const i = new Image();
+  i.onload = () => res(true);
+  i.onerror = () => res(false);
+  i.src = url;
+});
 const probe = (url) => location.protocol === 'file:'
-  ? new Promise((res) => {
-      const i = new Image();
-      i.onload = () => res(true);
-      i.onerror = () => res(false);
-      i.src = url;
-    })
-  : fetch(url, { method: 'HEAD' }).then((r) => r.ok, () => false);
+  ? probeImage(url)
+  : fetch(url, { method: 'HEAD' }).then((r) => r.ok, () => probeImage(url));
 
 const patterns = {};
 const found = {};
@@ -113,7 +114,10 @@ const eachBatch = async (id, onBatch) => {
 
 // ====== TARJETAS DE PROYECTOS ======
 const grid = document.getElementById('projectGrid');
-Object.entries(projectData).forEach(([id, p]) => {
+// Con data-obras="cazal,bali" en la grilla, la página muestra solo esas obras
+const onlyIds = grid.dataset.obras ? grid.dataset.obras.split(',') : Object.keys(projectData);
+onlyIds.forEach((id) => {
+  const p = projectData[id];
   const card = document.createElement('div');
   card.className = 'project-card group cursor-pointer';
   card.tabIndex = 0;
