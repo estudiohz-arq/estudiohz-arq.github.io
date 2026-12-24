@@ -13,6 +13,11 @@
   <meta property="og:url" content="https://estudiohz-arq.github.io/reformas.html">
   <meta property="og:title" content="Reformas y ampliaciones de casas · Estudio HZ">
   <meta property="og:description" content="Reformá tu casa viendo cómo va a quedar antes de obrar. Relevamiento, proyecto y render 3D previo. Estudio HZ, Buenos Aires.">
+  <meta property="og:image" content="https://estudiohz-arq.github.io/images/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +58,7 @@
       --accent-soft: #b8623f;
       --border-color: #e3ddcd;
     }
+    html { scroll-padding-top: 40px; }
     body {
       background-color: var(--bg-color);
       color: var(--text-main);
@@ -693,6 +699,9 @@
       const list = await getImages(img.dataset.cover);
       if (list.length) {
         img.src = list[0];
+      } else if (img.closest('.project-card')) {
+        // Obra sin fotos todavía: no se muestra. Aparece sola al subir su carpeta.
+        img.closest('.project-card').remove();
       } else {
         img.style.display = 'none';
         const wrap = img.parentElement;

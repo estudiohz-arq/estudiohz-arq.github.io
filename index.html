@@ -46,6 +46,11 @@
   <meta property="og:url" content="https://estudiohz-arq.github.io/">
   <meta property="og:title" content="Estudio HZ · Proyectos y reformas en Buenos Aires">
   <meta property="og:description" content="Te mostramos cómo va a quedar tu casa en 3D antes de construir.">
+  <meta property="og:image" content="https://estudiohz-arq.github.io/images/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +91,7 @@
       --accent-soft: #b8623f;
       --border-color: #e3ddcd;
     }
+    html { scroll-padding-top: 40px; }
     body {
       background-color: var(--bg-color);
       color: var(--text-main);
@@ -252,15 +258,13 @@
   <main class="pt-20">
     <!-- HERO: CARRUSEL -->
     <section class="max-w-7xl mx-auto px-6 pt-8 pb-16 md:pt-10 md:pb-20">
-      <h1 class="sr-only">Estudio HZ · Arquitectos para proyectos y reformas en Buenos Aires</h1>
-
       <div id="heroCarousel" class="relative overflow-hidden rounded-2xl bg-stone-200 aspect-[4/3] md:aspect-[16/8]" role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
         <div id="heroTrack" class="flex h-full" style="transition: transform .8s cubic-bezier(.2,.7,.2,1)"></div>
 
-        <button id="heroPrev" type="button" aria-label="Anterior" class="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-stone-900 flex items-center justify-center shadow">
+        <button id="heroPrev" type="button" aria-label="Anterior" class="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-stone-900 hidden md:flex items-center justify-center shadow">
           <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <button id="heroNext" type="button" aria-label="Siguiente" class="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-stone-900 flex items-center justify-center shadow">
+        <button id="heroNext" type="button" aria-label="Siguiente" class="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/85 hover:bg-white text-stone-900 hidden md:flex items-center justify-center shadow">
           <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
 
@@ -270,8 +274,9 @@
       <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-end">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest mb-3 block" style="color:var(--accent)">Arquitectura & Diseño Residencial</span>
+          <h1 class="text-3xl md:text-5xl font-normal tracking-tight leading-[1.1] mb-5">Mirá tu casa en 3D antes de construirla.</h1>
           <p class="text-lg text-stone-600 font-normal leading-relaxed max-w-xl">
-            Proyectos para tu lote, ampliaciones y reformas integrales en Buenos Aires. Te mostramos cómo va a quedar en 3D antes de construir.
+            Proyectos para tu lote, ampliaciones y reformas integrales en Buenos Aires.
           </p>
         </div>
         <div>
@@ -708,6 +713,9 @@
       const url = projectData[img.dataset.cover] && await findImage(img.dataset.cover, 1);
       if (url) {
         img.src = url;
+      } else if (img.closest('.project-card')) {
+        // Obra sin fotos todavía: no se muestra. Aparece sola al subir su carpeta.
+        img.closest('.project-card').remove();
       } else {
         img.style.display = 'none';
         const wrap = img.parentElement;
