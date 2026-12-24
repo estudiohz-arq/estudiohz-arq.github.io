@@ -1,6 +1,7 @@
 # Estudio HZ - Achica automaticamente las fotos de /images al hacer push.
 # - Solo procesa fotos JPG nuevas o modificadas en ese push
 # - Lado mas largo maximo 2000 px, calidad 82
+# - Crea una copia liviana de 1200 px en images/<carpeta>/m/
 # - Despues de correr, hacer "Fetch origin / Pull" en GitHub Desktop para bajar las fotos achicadas
 name: Optimizar fotos
 
@@ -35,6 +36,7 @@ jobs:
           fi
           echo "$FILES" | while IFS= read -r f; do
             [ -f "$f" ] || continue
+            case "$f" in */m/*) continue ;; esac
             case "${f,,}" in *.jpg|*.jpeg) ;; *) continue ;; esac
             size=$(stat -c%s "$f")
             dims=$(identify -format "%w %h" "$f[0]")
@@ -43,6 +45,13 @@ jobs:
             if [ "$size" -gt 1572864 ] || [ "$max" -gt 2000 ]; then
               mogrify -auto-orient -resize 2000x2000\> -quality 82 -strip "$f"
               echo "OK: $f ${w}x${h} ($size bytes) -> $(stat -c%s "$f") bytes"
+            fi
+            # Copia liviana (1200 px) que usa la web en tarjetas y galerias.
+            # Si se subio ya hecha en este mismo push, no se rehace.
+            m="$(dirname "$f")/m/$(basename "$f")"
+            if ! echo "$FILES" | grep -qxF "$m"; then
+              mkdir -p "$(dirname "$m")"
+              convert "$f" -auto-orient -resize 1200x1200\> -quality 75 -interlace Plane -strip "$m"
             fi
           done
 

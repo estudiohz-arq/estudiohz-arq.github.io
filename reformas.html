@@ -83,11 +83,16 @@
       opacity: 1;
     }
     .modal-gallery img {
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       height: auto;
-      object-fit: cover;
-      margin-bottom: 1rem;
+      margin: 0 auto 1rem;
       border-radius: 6px;
+    }
+    .modal-gallery img.loading {
+      width: 100%;
+      min-height: 280px;
+      background: #ece7db;
     }
     .project-card .img-wrap {
       position: relative;
@@ -317,67 +322,7 @@
         <span class="text-xs text-stone-500 uppercase tracking-widest hidden md:block">Selección 2024 - 2026</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Project 1 -->
-        <div onclick="openProjectModal('project1')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project1" alt="CS 85" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">CS 85</h3>
-        </div>
-
-        <!-- Project 2 -->
-        <div onclick="openProjectModal('project2')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project2" alt="Chacras de la Reserva" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Chacras de la Reserva</h3>
-        </div>
-
-        <!-- Project 3 -->
-        <div onclick="openProjectModal('project3')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project3" alt="Bali Ecoislandia" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Escobar · Anteproyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Bali Ecoislandia</h3>
-        </div>
-
-        <!-- Project 4 -->
-        <div onclick="openProjectModal('project4')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project4" alt="Lujan L4" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Luján · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Lujan L4</h3>
-        </div>
-
-        <!-- Project 5 -->
-        <div onclick="openProjectModal('project5')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project5" alt="Barrio Alameda" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Barrio Alameda</h3>
-        </div>
-
-        <!-- Project 6 -->
-        <div onclick="openProjectModal('project6')" class="project-card group cursor-pointer">
-          <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-            <img data-cover="project6" alt="Barrio Cazal" class="w-full h-full object-cover rounded-xl">
-            <span class="hover-tag">Ver galería del proyecto →</span>
-          </div>
-          <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">Buenos Aires - Escobar · Proyecto</span>
-          <h3 class="text-xl font-medium tracking-tight group-hover:text-[color:var(--accent)] transition">Barrio Cazal</h3>
-        </div>
-      </div>
+      <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
     </section>
 
     <!-- PROCESO -->
@@ -430,7 +375,7 @@
           </ul>
         </div>
         <div class="bg-stone-200 aspect-[4/3] rounded-xl overflow-hidden">
-          <img data-cover="project2" alt="Vivienda proyectada por Estudio HZ" class="w-full h-full object-cover grayscale">
+          <img data-cover="chacras" alt="Vivienda proyectada por Estudio HZ" class="w-full h-full object-cover grayscale">
         </div>
       </div>
     </section>
@@ -606,6 +551,7 @@
   </div>
 
   <!-- JAVASCRIPT -->
+  <script src="obras.js"></script>
   <script>
     // ====== COMPLETAR TUS DATOS ======
     const INSTAGRAM_URL = "https://www.instagram.com/estudiohz_/";
@@ -617,147 +563,6 @@
     gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent('Consulta desde la web')}`;
     gmailLink.target = '_blank';
     gmailLink.rel = 'noopener';
-
-    const range = (n) => Array.from({ length: n }, (_, k) => (k + 1 < 10 ? `0${k + 1}` : `${k + 1}`));
-
-    // folders: nombres posibles de carpeta dentro de /images
-    // files: nombres de las fotos (sin extensión). Si se omite, prueba 01 a 15.
-    const projectData = {
-      project1: {
-        title: "CS 85", meta: "Buenos Aires · Proyecto",
-        surface: "Consultar superficie", location: "Buenos Aires",
-        desc: "Desarrollo volumétrico enfocado en la pureza de líneas y la optimización de la luz natural. El proyecto resuelve la planta en torno a patios internos que conectan visualmente las áreas sociales con el exterior.",
-        folders: ["cs-85", "cs85"], files: range(15)
-      },
-      project2: {
-        title: "Chacras de la Reserva", meta: "Buenos Aires · Proyecto",
-        surface: "120 m² cubiertos · 50 m² semicubiertos", location: "Buenos Aires",
-        desc: "Vivienda unifamiliar planteada en una sola planta con una fuerte integración al entorno natural. El diseño prioriza espacios amplios, visuales limpias hacia el paisaje y galerías exteriores que extienden el área social.",
-        folders: ["chacras-de-la-reserva-156", "chacras-de-la-reserva"], files: ["01", "02", "03", "04"]
-      },
-      project3: {
-        title: "Bali Ecoislandia", meta: "Escobar · Anteproyecto",
-        surface: "Consultar superficie", location: "Escobar",
-        desc: "Anteproyecto residencial con criterios bioclimáticos e integración paisajística en Escobar. Uso de envolventes eficientes y ventilaciones cruzadas controladas.",
-        folders: ["bali-ecoislandia"], files: ["01", "02", "03", "04"]
-      },
-      project4: {
-        title: "Lujan L4", meta: "Luján · Proyecto",
-        surface: "120 m² cubiertos · 60 m² semicubiertos", location: "Luján",
-        desc: "Vivienda moderna de una sola planta. Estructura sintética y volúmenes puros en relación directa con el entorno.",
-        folders: ["lujan-l4", "lujan"], files: range(15)
-      },
-      project5: {
-        title: "Barrio Alameda", meta: "Buenos Aires · Proyecto",
-        surface: "200 m² cubiertos · 100 m² semicubiertos", location: "Buenos Aires",
-        desc: "Proyecto residencial en barrio cerrado con estudio integral de fachadas, organización espacial y diseño interior.",
-        folders: ["barrio-alameda-244", "barrio-alameda"], files: range(15)
-      },
-      project6: {
-        title: "Barrio Cazal", meta: "Buenos Aires - Escobar · Proyecto",
-        surface: "200 m² cubiertos · 35 m² semicubiertos", location: "Buenos Aires - Escobar",
-        desc: "Desarrollo y visualización espacial de vivienda contemporánea en entorno natural de Escobar. Énfasis en la espacialidad y materialidad.",
-        folders: ["cazal-235", "cazal"], files: ["01", "07", "09"]
-      }
-    };
-
-    // Extensiones posibles (incluye dobles como 04.jpg.jpg)
-    const EXTS = ["jpg", "JPG", "jpeg", "JPEG", "png", "webp", "jpg.jpg", "JPG.JPG", "jpeg.jpeg", "png.png"];
-
-    const tryLoad = (src) => new Promise((resolve) => {
-      const im = new Image();
-      im.onload = () => resolve(src);
-      im.onerror = () => resolve(null);
-      im.src = src;
-    });
-
-    // Para una foto, devuelve la primera URL que exista (probando extensiones)
-    const findImage = async (folder, name) => {
-      const results = await Promise.all(EXTS.map((e) => tryLoad(`images/${folder}/${name}.${e}`)));
-      return results.find(Boolean) || null;
-    };
-
-    // Devuelve la lista de URLs válidas de un proyecto (cacheada)
-    const cache = {};
-    const getImages = (id) => {
-      if (cache[id]) return cache[id];
-      cache[id] = (async () => {
-        const { folders, files } = projectData[id];
-        for (const folder of folders) {
-          const first = await findImage(folder, files[0]);
-          if (!first) continue;
-          const rest = await Promise.all(files.slice(1).map((n) => findImage(folder, n)));
-          return [first, ...rest.filter(Boolean)];
-        }
-        return [];
-      })();
-      return cache[id];
-    };
-
-    // Portadas
-    document.querySelectorAll('img[data-cover]').forEach(async (img) => {
-      const list = await getImages(img.dataset.cover);
-      if (list.length) {
-        img.src = list[0];
-      } else if (img.closest('.project-card')) {
-        // Obra sin fotos todavía: no se muestra. Aparece sola al subir su carpeta.
-        img.closest('.project-card').remove();
-      } else {
-        img.style.display = 'none';
-        const wrap = img.parentElement;
-        wrap.classList.add('flex', 'items-center', 'justify-center');
-        const ph = document.createElement('span');
-        ph.className = 'text-xs uppercase tracking-widest text-stone-400';
-        ph.textContent = 'Próximamente';
-        wrap.prepend(ph);
-      }
-    });
-
-    const modal = document.getElementById('projectModal');
-
-    const openProjectModal = async (id) => {
-      const data = projectData[id];
-      if (!data) return;
-
-      document.getElementById('modalTitle').innerText = data.title;
-      document.getElementById('modalMeta').innerText = data.meta;
-      document.getElementById('modalDesc').innerText = data.desc;
-      document.getElementById('specService').innerText = data.surface;
-      document.getElementById('specLocation').innerText = data.location;
-
-      const gallery = document.getElementById('modalGallery');
-      gallery.innerHTML = '<p class="text-xs text-stone-400">Cargando imágenes…</p>';
-
-      const whatsappText = encodeURIComponent(`Hola! Me interesa conversar sobre un proyecto similar a ${data.title}.`);
-      document.getElementById('modalCta').href = `https://wa.me/5491164675558?text=${whatsappText}`;
-
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-
-      const list = await getImages(id);
-      gallery.innerHTML = '';
-      if (!list.length) {
-        gallery.innerHTML = '<p class="text-xs text-stone-400">Las imágenes de este proyecto estarán disponibles pronto.</p>';
-        return;
-      }
-      list.forEach((src) => {
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = data.title;
-        img.loading = 'lazy';
-        gallery.appendChild(img);
-      });
-    };
-
-    const closeProjectModal = () => {
-      modal.classList.remove('active');
-      document.body.style.overflow = 'auto';
-    };
-
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeProjectModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) closeProjectModal();
-    });
 
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
