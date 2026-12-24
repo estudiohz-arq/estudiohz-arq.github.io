@@ -1,16 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://estudiohz-arq.github.io/</loc>
     <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/barrio-alameda/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/barrio-alameda/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/barrio-alameda/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/barrio-alameda/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/barrio-alameda/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/barrio-alameda/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/barrio-alameda/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/13.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/14.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/15.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cs-85/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/casa-nh/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/casa-nh/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/interior-minimalista/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/interior-minimalista/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/estructuras-sustentables/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/estructuras-sustentables/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/estructuras-sustentables/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/estructuras-sustentables/04.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://estudiohz-arq.github.io/arquitecto-en-escobar.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/11.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/13.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/14.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/cazal-235/15.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/bali-ecoislandia/08.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://estudiohz-arq.github.io/arquitecto-en-lujan.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://estudiohz-arq.github.io/images/lujan-l4/10.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://estudiohz-arq.github.io/proyecto-casa.html</loc>

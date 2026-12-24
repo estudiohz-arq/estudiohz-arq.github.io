@@ -126,7 +126,7 @@ onlyIds.forEach((id) => {
   card.addEventListener('keydown', (e) => { if (e.key === 'Enter') openProjectModal(id); });
   card.innerHTML = `
     <div class="img-wrap aspect-[4/3] bg-stone-200 mb-4 rounded-xl">
-      <img data-cover="${id}" alt="${p.title}" class="w-full h-full object-cover rounded-xl">
+      <img data-cover="${id}" alt="${p.title}, ${p.meta}" class="w-full h-full object-cover rounded-xl">
       <span class="hover-tag">Ver galería del proyecto →</span>
     </div>
     <span class="text-[11px] uppercase tracking-wider text-stone-500 block mb-1">${p.meta}</span>
@@ -176,7 +176,7 @@ const openProjectModal = async (id) => {
     if (openId !== id) return;
     urls.forEach((url) => {
       const img = document.createElement('img');
-      img.alt = `${data.title}, imagen ${count + 1}`;
+      img.alt = `${data.title}, ${data.meta}, imagen ${count + 1}`;
       img.className = 'loading';
       img.loading = count < 2 ? 'eager' : 'lazy';
       img.onload = () => img.classList.remove('loading');

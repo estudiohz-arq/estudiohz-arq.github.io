@@ -18,10 +18,13 @@
     gtag('event', gaEvent || 'generate_lead', datos);
   };
 
-  // Cada botón o enlace con data-track (WhatsApp, menú, flotante...) cuenta como contacto.
+  // Cada botón o enlace con data-track cuenta como contacto: contacto_whatsapp,
+  // contacto_email o contacto_instagram, según empiece el nombre del botón.
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-track]');
     if (!el) return;
-    gtag('event', 'contacto_whatsapp', { boton: el.getAttribute('data-track') });
+    var boton = el.getAttribute('data-track');
+    var canal = /^(email|instagram)/.exec(boton);
+    gtag('event', 'contacto_' + (canal ? canal[1] : 'whatsapp'), { boton: boton });
   }, true);
 })();
