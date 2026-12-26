@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://estudiohz-arq.github.io/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/01.jpg</image:loc></image:image>
     <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/02.jpg</image:loc></image:image>
     <image:image><image:loc>https://estudiohz-arq.github.io/images/chacras-de-la-reserva-156/03.jpg</image:loc></image:image>
@@ -109,6 +109,18 @@
   </url>
   <url>
     <loc>https://estudiohz-arq.github.io/reformas.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://estudiohz-arq.github.io/arquitecto-en-caba.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://estudiohz-arq.github.io/arquitecto-en-zona-oeste.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://estudiohz-arq.github.io/cuanto-cuesta-un-arquitecto.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

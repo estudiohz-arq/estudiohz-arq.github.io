@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://estudiohz-arq.github.io/sitemap.xml
+Sitemap: https://estudiohz-arq.github.io/paginas.txt
